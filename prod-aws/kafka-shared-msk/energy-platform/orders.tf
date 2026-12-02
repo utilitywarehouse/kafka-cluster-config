@@ -7,8 +7,8 @@ resource "kafka_topic" "order_events" {
     "remote.storage.enable" = "true"
     # keep data for 1 month
     "retention.ms" = "2628992000"
-    # keep data in primary storage for 7 days
-    "local.retention.ms" = "604800000"
+    # keep data in primary storage for 3 days
+    "local.retention.ms" = "259200000"
     # allow for a batch of records maximum 1MiB
     "max.message.bytes" = "1048576"
     "compression.type"  = "zstd"
