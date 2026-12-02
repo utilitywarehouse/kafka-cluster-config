@@ -5,10 +5,10 @@ resource "kafka_topic" "order_events" {
   config = {
     # Use tiered storage
     "remote.storage.enable" = "true"
-    # keep data for 7 days
-    "retention.ms" = "604800000"
-    # keep data in primary storage for 2 days
-    "local.retention.ms" = "172800000"
+    # keep data for 1 month
+    "retention.ms" = "2628992000"
+    # keep data in primary storage for 7 days
+    "local.retention.ms" = "604800000"
     # allow for a batch of records maximum 1MiB
     "max.message.bytes" = "1048576"
     "compression.type"  = "zstd"
