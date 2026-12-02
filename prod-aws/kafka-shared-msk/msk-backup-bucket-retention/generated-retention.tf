@@ -781,7 +781,7 @@ resource "aws_s3_bucket_lifecycle_configuration" "msk_topics_retention" {
   rule {
     id     = "energy-platform.order.events"
     status = "Enabled"
-    expiration { days = 8 }
+    expiration { days = 31 }
     filter { prefix = "kafka-backup/energy-platform.order.events/" }
   }
 
