@@ -1192,6 +1192,13 @@ resource "aws_s3_bucket_lifecycle_configuration" "msk_topics_retention" {
   }
 
   rule {
+    id     = "telecom-fixed-line.cpe-telemetry.bulkdata-reports.v1"
+    status = "Enabled"
+    expiration { days = 1 }
+    filter { prefix = "kafka-backup/telecom-fixed-line.cpe-telemetry.bulkdata-reports.v1/" }
+  }
+
+  rule {
     id     = "unicom.bill-events"
     status = "Enabled"
     expiration { days = 181 }
