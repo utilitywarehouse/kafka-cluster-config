@@ -265,6 +265,15 @@ module "unicom_api" {
     "unicom.letter-released.1",
     "unicom.cancellation.1",
     "unicom.push-notification-released.1",
+    "unicom.knock-email-released-critical.1",
+    "unicom.knock-email-released-important.1",
+    "unicom.knock-email-released.1",
+    "unicom.knock-sms-released-critical.1",
+    "unicom.knock-sms-released-important.1",
+    "unicom.knock-sms-released.1",
+    "unicom.knock-letter-released-critical.1",
+    "unicom.knock-letter-released-important.1",
+    "unicom.knock-letter-released.1",
   ]
   cert_common_name = "unicom/api"
   consume_groups   = ["unicom.api"]
@@ -779,4 +788,24 @@ module "unicom_knock_webhooks" {
     "unicom.knock-events",
   ]
   cert_common_name = "unicom/knock-webhooks"
+}
+
+module "unicom_knock_client" {
+  source = "../../../modules/tls-app"
+  consume_topics = [
+    "unicom.knock-email-released-critical.1",
+    "unicom.knock-email-released-important.1",
+    "unicom.knock-email-released.1",
+    "unicom.knock-sms-released-critical.1",
+    "unicom.knock-sms-released-important.1",
+    "unicom.knock-sms-released.1",
+    "unicom.knock-letter-released-critical.1",
+    "unicom.knock-letter-released-important.1",
+    "unicom.knock-letter-released.1",
+  ]
+  consume_groups = ["unicom.knock-client"]
+  produce_topics = [
+    "unicom.failed",
+  ]
+  cert_common_name = "unicom/knock_client"
 }
