@@ -772,6 +772,20 @@ resource "aws_s3_bucket_lifecycle_configuration" "msk_topics_retention" {
   }
 
   rule {
+    id     = "energy-platform.gentrack.audit.api_requests.v1"
+    status = "Enabled"
+    expiration { days = 8 }
+    filter { prefix = "kafka-backup/energy-platform.gentrack.audit.api_requests.v1/" }
+  }
+
+  rule {
+    id     = "energy-platform.gentrack.audit.webhooks.v1"
+    status = "Enabled"
+    expiration { days = 8 }
+    filter { prefix = "kafka-backup/energy-platform.gentrack.audit.webhooks.v1/" }
+  }
+
+  rule {
     id     = "energy-platform.gentrack.billing.events"
     status = "Enabled"
     expiration { days = 31 }
