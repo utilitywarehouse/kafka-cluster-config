@@ -807,5 +807,5 @@ module "unicom_knock_client" {
   produce_topics = [
     "unicom.failed",
   ]
-  cert_common_name = "unicom/knock_client"
+  cert_common_name = "unicom/knock-client"
 }
