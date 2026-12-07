@@ -1500,10 +1500,73 @@ resource "aws_s3_bucket_lifecycle_configuration" "msk_topics_retention" {
   }
 
   rule {
+    id     = "unicom.knock-email-released-critical.1"
+    status = "Enabled"
+    expiration { days = 92 }
+    filter { prefix = "kafka-backup/unicom.knock-email-released-critical.1/" }
+  }
+
+  rule {
+    id     = "unicom.knock-email-released-important.1"
+    status = "Enabled"
+    expiration { days = 92 }
+    filter { prefix = "kafka-backup/unicom.knock-email-released-important.1/" }
+  }
+
+  rule {
+    id     = "unicom.knock-email-released.1"
+    status = "Enabled"
+    expiration { days = 92 }
+    filter { prefix = "kafka-backup/unicom.knock-email-released.1/" }
+  }
+
+  rule {
     id     = "unicom.knock-events"
     status = "Enabled"
     expiration { days = 181 }
     filter { prefix = "kafka-backup/unicom.knock-events/" }
+  }
+
+  rule {
+    id     = "unicom.knock-letter-released-critical.1"
+    status = "Enabled"
+    expiration { days = 92 }
+    filter { prefix = "kafka-backup/unicom.knock-letter-released-critical.1/" }
+  }
+
+  rule {
+    id     = "unicom.knock-letter-released-important.1"
+    status = "Enabled"
+    expiration { days = 92 }
+    filter { prefix = "kafka-backup/unicom.knock-letter-released-important.1/" }
+  }
+
+  rule {
+    id     = "unicom.knock-letter-released.1"
+    status = "Enabled"
+    expiration { days = 92 }
+    filter { prefix = "kafka-backup/unicom.knock-letter-released.1/" }
+  }
+
+  rule {
+    id     = "unicom.knock-sms-released-critical.1"
+    status = "Enabled"
+    expiration { days = 92 }
+    filter { prefix = "kafka-backup/unicom.knock-sms-released-critical.1/" }
+  }
+
+  rule {
+    id     = "unicom.knock-sms-released-important.1"
+    status = "Enabled"
+    expiration { days = 92 }
+    filter { prefix = "kafka-backup/unicom.knock-sms-released-important.1/" }
+  }
+
+  rule {
+    id     = "unicom.knock-sms-released.1"
+    status = "Enabled"
+    expiration { days = 92 }
+    filter { prefix = "kafka-backup/unicom.knock-sms-released.1/" }
   }
 
   rule {
