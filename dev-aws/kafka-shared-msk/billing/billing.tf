@@ -141,6 +141,7 @@ module "bill_adapter" {
   source = "../../../modules/tls-app"
   produce_topics = [
     kafka_topic.fixed_width_file_processing_events.name,
+    kafka_topic.billing_bill_reporting_events.name,
   ]
   cert_common_name = "billing/bill-adapter"
 }
