@@ -7,10 +7,7 @@ certs-0
 *.tfstate.*.backup
 .terraform/
 .terraform_plugin_cache/
-.terraform.lock.hcl
-# pinned provider versions for the AWS-provider stacks
-!/dev-aws/kafka-shared-msk/msk-backup-bucket-retention/.terraform.lock.hcl
-!/prod-aws/kafka-shared-msk/msk-backup-bucket-retention/.terraform.lock.hcl
+# `.terraform.lock.hcl` files are committed to pin provider versions.
 terraform.iml
 saved-plan
 terraform.d
