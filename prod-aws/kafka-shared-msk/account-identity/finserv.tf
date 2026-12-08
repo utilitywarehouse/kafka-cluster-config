@@ -107,6 +107,7 @@ module "cbc_bigquery_exporter" {
   source = "../../../modules/tls-app"
   consume_topics = [
     kafka_topic.finserv_check_status_events.name,
+    kafka_topic.private_pep_sanction_events_v2.name,
     kafka_topic.public_pep_sanction_events_v2.name
   ]
   consume_groups   = ["cbc.cbc-bigquery-exporter-v1"]
