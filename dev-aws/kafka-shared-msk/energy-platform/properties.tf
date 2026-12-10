@@ -37,22 +37,10 @@ resource "kafka_topic" "property_events" {
   }
 }
 
-
 module "gentrack_migration_worker" {
   source           = "../../../modules/tls-app"
   produce_topics   = [kafka_topic.property_migration_events.name]
   cert_common_name = "energy-platform/gentrack-migration-worker"
-}
-
-module "energy_billing_consumer" {
-  source = "../../../modules/tls-app"
-  consume_topics = [
-    kafka_topic.property_migration_events.name,
-    kafka_topic.gentrack_electronic_payment_events.name,
-    kafka_topic.property_events.name,
-  ]
-  consume_groups   = ["energy-billing.budget-plan-events-consumer"]
-  cert_common_name = "energy-billing/budget-plan-events-consumer"
 }
 
 module "ledger_consumer" {
