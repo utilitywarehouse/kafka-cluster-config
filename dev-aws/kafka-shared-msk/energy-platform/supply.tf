@@ -43,22 +43,20 @@ module "services_lifecycle_emitter" {
   cert_common_name = "energy-platform/services-lifecycle-emitter"
 }
 
-# energy-tariff-assignment / tariffs/tariff-assignment/projector -- reuses the client
-# certificate of its bundle tier consumer (customer-proposition/bundle-tier.tf), with its
-# own consumer group for supply events
-module "tariff_assignment_supply_consumer" {
+# energy-tariff-assignment / tariffs/tariff-assignment/projector -- consumes supply
+# events in the consumer group of its bundle tier consumer, whose ACL is in
+# customer-proposition/bundle-tier.tf
+module "tariff_assignment_supply" {
   source           = "../../../modules/tls-app"
   consume_topics   = [kafka_topic.supply_events.name]
-  consume_groups   = ["energy-platform.tariff-assignment-supply-consumer"]
   cert_common_name = "energy-platform/tariff-assignment-events-consumer"
 }
 
-# energy-billing / budget-plan/consumer -- external namespace, with a consumer group for
-# supply events apart from the one of its other consumers (properties.tf)
-module "budget_plan_supply_consumer" {
+# energy-billing / budget-plan/consumer -- external namespace, consumes supply events in
+# the consumer group of its other consumers, whose ACL is in properties.tf
+module "budget_plan_supply" {
   source           = "../../../modules/tls-app"
   consume_topics   = [kafka_topic.supply_events.name]
-  consume_groups   = ["energy-billing.budget-plan-supply-consumer"]
   cert_common_name = "energy-billing/budget-plan-events-consumer"
 }
 
