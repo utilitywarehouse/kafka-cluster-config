@@ -870,6 +870,13 @@ resource "aws_s3_bucket_lifecycle_configuration" "msk_topics_retention" {
   }
 
   rule {
+    id     = "energy-platform.supply.events"
+    status = "Enabled"
+    expiration { days = 31 }
+    filter { prefix = "kafka-backup/energy-platform.supply.events/" }
+  }
+
+  rule {
     id     = "energy-platform.tariff.events"
     status = "Enabled"
     expiration { days = 31 }
