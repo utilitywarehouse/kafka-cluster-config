@@ -5,7 +5,6 @@ resource "kafka_topic" "inlife_energy_renewal_date_v1" {
   partitions         = 3
 
   # in-life energy renewal date events, consumed by di-kafka-source into BigQuery and Braze
-  # 7 days retention (vs 3 elsewhere) gives more time to replay if the consumer breaks
   config = {
     "remote.storage.enable" = "true"
     # keep data in primary storage for 1 hour
