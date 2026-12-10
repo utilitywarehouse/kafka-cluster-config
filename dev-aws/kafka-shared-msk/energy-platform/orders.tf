@@ -35,34 +35,12 @@ module "ordering_event_log_consumer" {
   cert_common_name = "energy-platform/ordering-event-log-consumer"
 }
 
-# energy-comms-orchestrator / comms/orchestrator
-module "comms_orchestrator" {
-  source = "../../../modules/tls-app"
-  consume_topics = [
-    kafka_topic.order_events.name,
-    kafka_topic.supply_events.name,
-  ]
-  consume_groups   = ["energy-platform.comms-orchestrator"]
-  cert_common_name = "energy-platform/comms-orchestrator"
-}
-
 # energy-crm-graphql / crm/graphql
 module "crm_graphql_projector" {
   source           = "../../../modules/tls-app"
   consume_topics   = [kafka_topic.order_events.name]
   consume_groups   = ["energy-platform.crm-graphql-projector"]
   cert_common_name = "energy-platform/crm-graphql-projector"
-}
-
-# energy-bq-connector / bigquery-connector
-module "energy_bq_connector" {
-  source = "../../../modules/tls-app"
-  consume_topics = [
-    kafka_topic.order_events.name,
-    kafka_topic.supply_events.name,
-  ]
-  consume_groups   = ["energy-platform.energy-bq-connector"]
-  cert_common_name = "energy-platform/energy-bq-connector"
 }
 
 # energy-kafka-forwarder-order-events / kafka-forwarder/order-events
