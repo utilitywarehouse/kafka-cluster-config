@@ -2,7 +2,7 @@
 # module in this folder, so each producer has a single module listing every topic it
 # produces to.
 
-# energy-meterpoints / meterpoints/v2/supply-event-outbox -- the only producer of supply events
+# energy-meterpoints / meterpoints/v2/supply-event-outbox
 module "meterpoints_supply_event_outbox" {
   source           = "../../../modules/tls-app"
   produce_topics   = [kafka_topic.supply_events.name]
