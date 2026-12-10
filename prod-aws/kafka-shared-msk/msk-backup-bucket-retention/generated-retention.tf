@@ -723,6 +723,20 @@ resource "aws_s3_bucket_lifecycle_configuration" "msk_topics_retention" {
   }
 
   rule {
+    id     = "energy-platform.gentrack.audit.api_requests.v1"
+    status = "Enabled"
+    expiration { days = 8 }
+    filter { prefix = "kafka-backup/energy-platform.gentrack.audit.api_requests.v1/" }
+  }
+
+  rule {
+    id     = "energy-platform.gentrack.audit.webhooks.v1"
+    status = "Enabled"
+    expiration { days = 8 }
+    filter { prefix = "kafka-backup/energy-platform.gentrack.audit.webhooks.v1/" }
+  }
+
+  rule {
     id     = "energy-platform.gentrack.billing.events"
     status = "Enabled"
     expiration { days = 31 }
@@ -1350,6 +1364,76 @@ resource "aws_s3_bucket_lifecycle_configuration" "msk_topics_retention" {
     status = "Enabled"
     expiration { days = 181 }
     filter { prefix = "kafka-backup/unicom.go-inspire-letter-status.1/" }
+  }
+
+  rule {
+    id     = "unicom.knock-email-released-critical.1"
+    status = "Enabled"
+    expiration { days = 92 }
+    filter { prefix = "kafka-backup/unicom.knock-email-released-critical.1/" }
+  }
+
+  rule {
+    id     = "unicom.knock-email-released-important.1"
+    status = "Enabled"
+    expiration { days = 92 }
+    filter { prefix = "kafka-backup/unicom.knock-email-released-important.1/" }
+  }
+
+  rule {
+    id     = "unicom.knock-email-released.1"
+    status = "Enabled"
+    expiration { days = 92 }
+    filter { prefix = "kafka-backup/unicom.knock-email-released.1/" }
+  }
+
+  rule {
+    id     = "unicom.knock-failed"
+    status = "Enabled"
+    expiration { days = 181 }
+    filter { prefix = "kafka-backup/unicom.knock-failed/" }
+  }
+
+  rule {
+    id     = "unicom.knock-letter-released-critical.1"
+    status = "Enabled"
+    expiration { days = 92 }
+    filter { prefix = "kafka-backup/unicom.knock-letter-released-critical.1/" }
+  }
+
+  rule {
+    id     = "unicom.knock-letter-released-important.1"
+    status = "Enabled"
+    expiration { days = 92 }
+    filter { prefix = "kafka-backup/unicom.knock-letter-released-important.1/" }
+  }
+
+  rule {
+    id     = "unicom.knock-letter-released.1"
+    status = "Enabled"
+    expiration { days = 92 }
+    filter { prefix = "kafka-backup/unicom.knock-letter-released.1/" }
+  }
+
+  rule {
+    id     = "unicom.knock-sms-released-critical.1"
+    status = "Enabled"
+    expiration { days = 92 }
+    filter { prefix = "kafka-backup/unicom.knock-sms-released-critical.1/" }
+  }
+
+  rule {
+    id     = "unicom.knock-sms-released-important.1"
+    status = "Enabled"
+    expiration { days = 92 }
+    filter { prefix = "kafka-backup/unicom.knock-sms-released-important.1/" }
+  }
+
+  rule {
+    id     = "unicom.knock-sms-released.1"
+    status = "Enabled"
+    expiration { days = 92 }
+    filter { prefix = "kafka-backup/unicom.knock-sms-released.1/" }
   }
 
   rule {
