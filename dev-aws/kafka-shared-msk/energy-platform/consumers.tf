@@ -1,14 +1,6 @@
-# Clients of the energy-platform topics that consume supply events
-# (energy-platform.supply.events), and its producer. A client certificate can only be
-# used by one module in this folder, so a client consuming several topics has a single
-# module listing all of them.
-
-# energy-meterpoints / meterpoints/v2/supply-event-outbox -- the only producer
-module "meterpoints_supply_event_outbox" {
-  source           = "../../../modules/tls-app"
-  produce_topics   = [kafka_topic.supply_events.name]
-  cert_common_name = "energy-platform/meterpoints-v2-supply-event-outbox"
-}
+# Consumers of the energy-platform topics. A client certificate can only be used by one
+# module in this folder, so each consumer has a single module listing every topic it
+# consumes.
 
 # energy-meterpoints / meterpoints/v2/supply-projector -- the supply consumer and the
 # supply lifecycle consumer, each in its own consumer group
