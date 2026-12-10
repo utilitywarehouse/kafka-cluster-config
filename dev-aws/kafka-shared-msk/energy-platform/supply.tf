@@ -52,29 +52,10 @@ module "tariff_assignment_supply" {
   cert_common_name = "energy-platform/tariff-assignment-events-consumer"
 }
 
-# energy-billing / budget-plan/consumer -- external namespace, consumes supply events in
-# the consumer group of its other consumers, whose ACL is in properties.tf
-module "budget_plan_supply" {
-  source           = "../../../modules/tls-app"
-  consume_topics   = [kafka_topic.supply_events.name]
-  cert_common_name = "energy-billing/budget-plan-events-consumer"
-}
-
-# energy-comms-orchestrator / comms/orchestrator -- consumes supply events in the
-# consumer group it uses for order events, whose ACL is in orders.tf
-module "comms_orchestrator_supply" {
-  source           = "../../../modules/tls-app"
-  consume_topics   = [kafka_topic.supply_events.name]
-  cert_common_name = "energy-platform/comms-orchestrator"
-}
-
-# energy-bq-connector / bigquery-connector -- consumes supply events in the consumer
-# group it uses for order events, whose ACL is in orders.tf
-module "energy_bq_connector_supply" {
-  source           = "../../../modules/tls-app"
-  consume_topics   = [kafka_topic.supply_events.name]
-  cert_common_name = "energy-platform/energy-bq-connector"
-}
+# comms-orchestrator and energy-bq-connector (orders.tf) and the energy-billing
+# budget-plan consumer (properties.tf) consume supply events too, in their existing
+# consumer groups. Their topic ACLs are added to their modules there, as a client
+# certificate can only be used by one module in this folder.
 
 # energy-smart-provisioner / smart-business-workflows/provisioner
 module "smart_provisioner" {
