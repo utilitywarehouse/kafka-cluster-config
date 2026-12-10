@@ -1070,24 +1070,6 @@ resource "kafka_topic" "unicom_knock_letter_released_1" {
   }
 }
 
-resource "kafka_topic" "unicom_knock_letter_released_1" {
-  name               = "unicom.knock-letter-released.1"
-  partitions         = 15
-  replication_factor = 3
-
-  config = {
-    "cleanup.policy"   = "delete"
-    "compression.type" = "zstd"
-    # keep data for 3 months
-    "retention.ms" = "7889400000"
-    # enable remote storage
-    "remote.storage.enable" = "true"
-    # keep data in primary storage for 3 days
-    "local.retention.ms" = "259200000"
-    # allow for a batch of records maximum 3MiB
-    "max.message.bytes" = "3145728"
-  }
-}
 resource "kafka_topic" "unicom_knock_failed" {
   name               = "unicom.knock-failed"
   partitions         = 15
