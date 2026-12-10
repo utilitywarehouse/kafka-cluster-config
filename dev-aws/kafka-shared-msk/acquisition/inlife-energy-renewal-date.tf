@@ -10,8 +10,8 @@ resource "kafka_topic" "inlife_energy_renewal_date_v1" {
     "remote.storage.enable" = "true"
     # keep data in primary storage for 1 hour
     "local.retention.ms" = "3600000"
-    # keep data for 7 days
-    "retention.ms" = "604800000"
+    # keep data for 3 days
+    "retention.ms" = "259200000"
     # allow for a batch of records maximum 1MiB
     "max.message.bytes" = "1048576"
     "compression.type"  = "zstd"
