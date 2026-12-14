@@ -760,6 +760,14 @@ module "insurance_comms_client" {
   consume_groups   = ["insurance.comms-client-consumer"]
 }
 
+module "unicom_knock_webhooks" {
+  source = "../../../modules/tls-app"
+  produce_topics = [
+    "unicom.knock-events",
+  ]
+  cert_common_name = "unicom/knock-webhooks"
+}
+
 module "unicom_knock_client" {
   source = "../../../modules/tls-app"
   consume_topics = [
