@@ -644,7 +644,7 @@ module "batch_projector" {
 }
 
 module "batch_releaser" {
-  source = "../../../modules/tls-app"
+  source         = "../../../modules/tls-app"
   consume_topics = []
 
   produce_topics = [
@@ -788,6 +788,6 @@ module "unicom_knock_william_projector" {
   consume_topics = [
     "unicom.knock-events",
   ]
-  consume_groups = ["unicom.knock-william-projector"]
+  consume_groups   = ["unicom.knock-william-projector"]
   cert_common_name = "unicom/knock-william-projector"
 }
