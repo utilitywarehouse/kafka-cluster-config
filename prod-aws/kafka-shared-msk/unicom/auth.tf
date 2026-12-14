@@ -101,7 +101,6 @@ module "unicom_batch_projector" {
     "unicom.letter-released-critical.1",
     "unicom.letter-released-important.1",
     "unicom.letter-released.1"
-
   ]
   consume_groups = ["unicom.batch_projector"]
   produce_topics = [
@@ -454,7 +453,6 @@ module "unicom_unit_sms_sender" {
     "unicom.rendered.1",
     "unicom.failed",
     "unicom.comms-fallback.1"
-
   ]
   consume_groups   = ["unicom.unit-sms-sender"]
   cert_common_name = "unicom/unit-sms-sender"
@@ -601,7 +599,6 @@ module "unit_sender_email" {
     kafka_topic.unicom_rendered_1.name,
     kafka_topic.unicom_failed.name,
     kafka_topic.unicom_comms_fallback_1.name,
-
   ]
   consume_groups   = ["unicom.unit-sender-email"]
   cert_common_name = "unicom/unit-sender-email"
@@ -621,7 +618,6 @@ module "unit_sender_letter" {
     kafka_topic.unicom_rendered_1.name,
     kafka_topic.unicom_failed.name,
     kafka_topic.unicom_comms_fallback_1.name,
-
   ]
   consume_groups   = ["unicom.unit-sender-letter"]
   cert_common_name = "unicom/unit-sender-letter"
@@ -649,8 +645,7 @@ module "batch_projector" {
 
 module "batch_releaser" {
   source = "../../../modules/tls-app"
-  consume_topics = [
-  ]
+  consume_topics = []
 
   produce_topics = [
     kafka_topic.unicom_email_batch_1.name,
