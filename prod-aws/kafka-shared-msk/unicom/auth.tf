@@ -787,3 +787,12 @@ module "unicom_knock_client" {
   ]
   cert_common_name = "unicom/knock_client"
 }
+
+module "unicom_knock_william_projector" {
+  source = "../../../modules/tls-app"
+  consume_topics = [
+    "unicom.knock-events",
+  ]
+  consume_groups = ["unicom.knock-william-projector"]
+  cert_common_name = "unicom/knock-william-projector"
+}
