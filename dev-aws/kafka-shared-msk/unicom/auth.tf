@@ -809,3 +809,12 @@ module "unicom_knock_client" {
   ]
   cert_common_name = "unicom/knock_client"
 }
+
+module "unicom_knock_event_projector" {
+  source = "../../../modules/tls-app"
+  consume_topics = [
+    "unicom.knock-events",
+  ]
+  consume_groups   = ["unicom.knock-event-projector"]
+  cert_common_name = "unicom/knock-event-projector"
+}
