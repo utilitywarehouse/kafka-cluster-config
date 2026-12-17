@@ -87,3 +87,14 @@ module "help_and_support_william_ticket_genesys_queuer" {
   consume_topics   = [kafka_topic.ticketing_v2.name]
   consume_groups   = ["help-and-support.william-ticket-genesys-queuer"]
 }
+
+# william-timeline-consumer records timeline items on accounts from ticket and reminder events.
+module "william_timeline_consumer" {
+  source           = "../../../modules/tls-app"
+  cert_common_name = "crm/william-timeline-consumer"
+  consume_topics = [
+    kafka_topic.reminders_v1.name,
+    kafka_topic.ticketing_v2.name,
+  ]
+  consume_groups = ["customer-support.timeline-consumer"]
+}
