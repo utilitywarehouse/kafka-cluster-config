@@ -17,6 +17,12 @@ module "account_history_eqdb_loader_postgres" {
   produce_topics   = [kafka_topic.account_history_eqdb_notifications_v1.name]
 }
 
+module "account_history_eqdb_sync" {
+  source           = "../../../modules/tls-app"
+  cert_common_name = "crm/account-history-eqdb-sync"
+  produce_topics   = [kafka_topic.account_history_eqdb_notifications_v1.name]
+}
+
 module "bill_account_history_etl" {
   source           = "../../../modules/tls-app"
   cert_common_name = "crm/bill-account-history-etl"

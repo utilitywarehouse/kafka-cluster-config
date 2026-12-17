@@ -86,6 +86,13 @@ resource "aws_s3_bucket_lifecycle_configuration" "msk_topics_retention" {
   }
 
   rule {
+    id     = "acquisition.inlife.energy-renewal-date.v1"
+    status = "Enabled"
+    expiration { days = 4 }
+    filter { prefix = "kafka-backup/acquisition.inlife.energy-renewal-date.v1/" }
+  }
+
+  rule {
     id     = "auth-customer.iam-credentials-v1-public"
     status = "Enabled"
     expiration { days = 8 }
@@ -772,6 +779,20 @@ resource "aws_s3_bucket_lifecycle_configuration" "msk_topics_retention" {
   }
 
   rule {
+    id     = "energy-platform.gentrack.audit.api_requests.v1"
+    status = "Enabled"
+    expiration { days = 8 }
+    filter { prefix = "kafka-backup/energy-platform.gentrack.audit.api_requests.v1/" }
+  }
+
+  rule {
+    id     = "energy-platform.gentrack.audit.webhooks.v1"
+    status = "Enabled"
+    expiration { days = 8 }
+    filter { prefix = "kafka-backup/energy-platform.gentrack.audit.webhooks.v1/" }
+  }
+
+  rule {
     id     = "energy-platform.gentrack.billing.events"
     status = "Enabled"
     expiration { days = 31 }
@@ -853,6 +874,13 @@ resource "aws_s3_bucket_lifecycle_configuration" "msk_topics_retention" {
     status = "Enabled"
     expiration { days = 181 }
     filter { prefix = "kafka-backup/energy-platform.property.migration.events/" }
+  }
+
+  rule {
+    id     = "energy-platform.supply.events"
+    status = "Enabled"
+    expiration { days = 31 }
+    filter { prefix = "kafka-backup/energy-platform.supply.events/" }
   }
 
   rule {
@@ -1290,6 +1318,13 @@ resource "aws_s3_bucket_lifecycle_configuration" "msk_topics_retention" {
   }
 
   rule {
+    id     = "telecom-fixed-line.cpe-telemetry.bulkdata-reports.v1"
+    status = "Enabled"
+    expiration { days = 1 }
+    filter { prefix = "kafka-backup/telecom-fixed-line.cpe-telemetry.bulkdata-reports.v1/" }
+  }
+
+  rule {
     id     = "unicom.bill-events"
     status = "Enabled"
     expiration { days = 92 }
@@ -1479,10 +1514,73 @@ resource "aws_s3_bucket_lifecycle_configuration" "msk_topics_retention" {
   }
 
   rule {
+    id     = "unicom.knock-email-released-critical.1"
+    status = "Enabled"
+    expiration { days = 92 }
+    filter { prefix = "kafka-backup/unicom.knock-email-released-critical.1/" }
+  }
+
+  rule {
+    id     = "unicom.knock-email-released-important.1"
+    status = "Enabled"
+    expiration { days = 92 }
+    filter { prefix = "kafka-backup/unicom.knock-email-released-important.1/" }
+  }
+
+  rule {
+    id     = "unicom.knock-email-released.1"
+    status = "Enabled"
+    expiration { days = 92 }
+    filter { prefix = "kafka-backup/unicom.knock-email-released.1/" }
+  }
+
+  rule {
     id     = "unicom.knock-events"
     status = "Enabled"
     expiration { days = 181 }
     filter { prefix = "kafka-backup/unicom.knock-events/" }
+  }
+
+  rule {
+    id     = "unicom.knock-letter-released-critical.1"
+    status = "Enabled"
+    expiration { days = 92 }
+    filter { prefix = "kafka-backup/unicom.knock-letter-released-critical.1/" }
+  }
+
+  rule {
+    id     = "unicom.knock-letter-released-important.1"
+    status = "Enabled"
+    expiration { days = 92 }
+    filter { prefix = "kafka-backup/unicom.knock-letter-released-important.1/" }
+  }
+
+  rule {
+    id     = "unicom.knock-letter-released.1"
+    status = "Enabled"
+    expiration { days = 92 }
+    filter { prefix = "kafka-backup/unicom.knock-letter-released.1/" }
+  }
+
+  rule {
+    id     = "unicom.knock-sms-released-critical.1"
+    status = "Enabled"
+    expiration { days = 92 }
+    filter { prefix = "kafka-backup/unicom.knock-sms-released-critical.1/" }
+  }
+
+  rule {
+    id     = "unicom.knock-sms-released-important.1"
+    status = "Enabled"
+    expiration { days = 92 }
+    filter { prefix = "kafka-backup/unicom.knock-sms-released-important.1/" }
+  }
+
+  rule {
+    id     = "unicom.knock-sms-released.1"
+    status = "Enabled"
+    expiration { days = 92 }
+    filter { prefix = "kafka-backup/unicom.knock-sms-released.1/" }
   }
 
   rule {

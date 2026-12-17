@@ -563,3 +563,11 @@ module "cbc_transaction_monitoring_processor" {
   consume_groups   = ["account-identity.cbc-transaction-monitoring-processor-v1"]
   cert_common_name = "cbc/cbc-transaction-monitoring-processor"
 }
+
+# Ledgers consume from account-identity.account.unified.events
+module "ledgers_external_contacts_account_consumer" {
+  source           = "../../../modules/tls-app"
+  cert_common_name = "ledgers/ledger-consumer"
+  consume_topics   = [kafka_topic.account_identity_account_unified_events.name]
+  consume_groups   = ["ledgers.ledger-consumer"]
+}
